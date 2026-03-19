@@ -47,13 +47,22 @@
  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
 
  /* ---- CANVAS ---- */
- #canvas {
+   /* ---- DARK BG LAYER (behind canvas) ---- */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: var(--bg);
+    z-index: -1;
+  }
+
+  #canvas {
  position: fixed;
  top: 0; left: 0;
  width: 100%; height: 100%;
  pointer-events: none;
  z-index: 0;
- opacity: 0.65;
+ opacity: 0.9;
  }
 
  /* ---- NAV ---- */
@@ -1405,7 +1414,7 @@
  <div class="hero-ctas">
  <a href="#contact" class="btn-primary">Get in Touch ↓</a>
  <a href="#featured" class="btn-secondary">View Projects →</a>
- <a href="#" class="btn-resume" download>
+ <a href="/cv.pdf" download="CV_Paul_Moreau.pdf" class="btn-resume">
  <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
  Resume
  </a>
@@ -1806,7 +1815,7 @@
  <div class="git-direct-icon"></div>
  GitHub <span style="font-size:0.7rem; margin-left:0.4rem; color:var(--muted);">(coming soon)</span>
  </a>
- <a href="#" class="git-direct-link" download>
+ <a href="/cv.pdf" download="CV_Paul_Moreau.pdf" class="git-direct-link">
  <div class="git-direct-icon"></div>
  Download Resume
  </a>
